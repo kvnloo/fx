@@ -123,6 +123,7 @@ const app_hook_gate_runtime = @import("core/app/app_hook_gate_runtime.zig");
 const app_mods_runtime = if (build_options.libfx) struct {} else @import("core/app/app_mods_runtime.zig");
 const skill_commands = @import("core/skills/skill_commands.zig");
 const skill_runtime = @import("core/skills/skill_runtime.zig");
+const plugin_manifest = @import("core/plugins/plugin_manifest.zig");
 const cli_surface = @import("core/cli/cli_surface.zig");
 const hooks = @import("core/hooks/hooks.zig");
 const subagent_domain = @import("core/subagent/domain.zig");
@@ -15956,4 +15957,8 @@ test "an approval in one instance does not revive another instance's older bash 
     const main_grants = try Permission.copyGrants(&app, &app.main_agent, alloc);
     defer types.freePermissionGrantSlice(alloc, main_grants);
     try std.testing.expect(permissions.sessionGrantAllowed(main_grants, "run_command", "echo x"));
+}
+
+test "Agent Plugins manifest inspector participates in core tests" {
+    _ = plugin_manifest;
 }
