@@ -134,6 +134,7 @@ const app_hook_gate_runtime = @import("core/app/app_hook_gate_runtime.zig");
 const app_mods_runtime = if (build_options.libfx) struct {} else @import("core/app/app_mods_runtime.zig");
 const skill_commands = @import("core/skills/skill_commands.zig");
 const skill_runtime = @import("core/skills/skill_runtime.zig");
+const plugin_manifest = @import("core/plugins/plugin_manifest.zig");
 const cli_surface = @import("core/cli/cli_surface.zig");
 const hooks = @import("core/hooks/hooks.zig");
 const subagent_domain = @import("core/subagent/domain.zig");
@@ -21590,4 +21591,8 @@ test "the init pointer check reads every word where the type cannot say which is
     held.untagged = .{ .at = &old[3] };
     scan.value(Holder, &held);
     try std.testing.expectEqual(@as(usize, 2), scan.found);
+}
+
+test "Agent Plugins manifest inspector participates in core tests" {
+    _ = plugin_manifest;
 }
