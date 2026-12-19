@@ -156,6 +156,7 @@ const app_hook_gate_runtime = @import("core/app/app_hook_gate_runtime.zig");
 const app_mods_runtime = if (build_options.libfx) struct {} else @import("core/app/app_mods_runtime.zig");
 const skill_commands = @import("core/skills/skill_commands.zig");
 const skill_runtime = @import("core/skills/skill_runtime.zig");
+const plugin_manifest = @import("core/plugins/plugin_manifest.zig");
 const cli_surface = @import("core/cli/cli_surface.zig");
 const hooks = @import("core/hooks/hooks.zig");
 const subagent_domain = @import("core/subagent/domain.zig");
@@ -27930,4 +27931,8 @@ test "monitor readmission native App restarts in every mode without a rule and h
     });
     const disabled_hooks_out = try app_agent_runtime.Runtime(App).monitorStartReadmissionOutcome(&app, &app.main_agent, arena, sched_5m, null);
     try std.testing.expectEqual(types.ToolPermissionDecision.once, disabled_hooks_out.decision);
+}
+
+test "Agent Plugins manifest inspector participates in core tests" {
+    _ = plugin_manifest;
 }
